@@ -5,26 +5,16 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'docs/**'
-      - '**.md'
-      - '.github/**'
-      - '!.github/workflows/ci.yml'
+      - 'README.md'
       - 'LICENSE'
       - '.gitignore'
-      - 'attached_assets/**'
-      - 'attached-assets/**'
   pull_request:
     branches:
       - main
     paths-ignore:
-      - 'docs/**'
-      - '**.md'
-      - '.github/**'
-      - '!.github/workflows/ci.yml'
+      - 'README.md'
       - 'LICENSE'
       - '.gitignore'
-      - 'attached_assets/**'
-      - 'attached-assets/**'
   workflow_dispatch:
 
 permissions:
@@ -36,7 +26,7 @@ concurrency:
 
 jobs:
   test:
-    name: Test (Node 20.x)
+    name: Test (Node 22 LTS)
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
@@ -44,10 +34,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node.js 22 LTS
         uses: actions/setup-node@v4
         with:
-          node-version: 20.x
+          node-version: 22
           cache: 'npm'
 
       - name: Install dependencies

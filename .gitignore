@@ -1,3 +1,9 @@
 node_modules/
 .env
 *.log
+
+# Security & Attached Assets Policy
+.env*
+!.env.example
+attached_assets/
+attached-assets/
